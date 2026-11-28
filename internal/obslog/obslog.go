@@ -99,7 +99,7 @@ func Install(ctx context.Context, cfg Config) (*Sink, error) {
 	// primary writes straight to stderr.
 	previousLogWriter := log.Writer()
 	previousLogFlags := log.Flags()
-	slog.SetDefault(slog.New(&fanoutHandler{primary: primary, file: fileHandler}))
+	slog.SetDefault(slog.New(NewRedactingHandler(&fanoutHandler{primary: primary, file: fileHandler})))
 	log.SetOutput(previousLogWriter)
 	log.SetFlags(previousLogFlags)
 
