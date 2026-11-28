@@ -253,6 +253,10 @@ func sanitizeRelPath(p string) (string, error) {
 		return "", errors.New("path contains null character")
 	}
 
+	if strings.HasPrefix(p, "/") || strings.HasPrefix(p, "\\") || filepath.VolumeName(p) != "" {
+		return "", ErrPathEscapesWorkspace
+	}
+
 	cleaned := filepath.Clean(filepath.FromSlash(p))
 	if filepath.IsAbs(cleaned) || cleaned == ".." || strings.HasPrefix(cleaned, ".."+string(filepath.Separator)) {
 		return "", ErrPathEscapesWorkspace
